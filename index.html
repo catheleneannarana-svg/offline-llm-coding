@@ -30,13 +30,13 @@
         const birdWidth = 20;
         const birdHeight = 20;
         let birdX = 50;
-        let birdY = canvas.height / 2;
+        let birdY = canvas.height / 3;
         let birdVelocity = 10;
         let gravity = 0.4;
         let isGameOver = false;
 
         const pipeWidth = 40;
-        const pipeGap = 120;
+        const pipeGap = 160;
         let pipes = [];
         let pipeSpeed = 1.5;
 
@@ -55,7 +55,7 @@
         }
 
         function updatePipes() {
-            if (pipes.length === 0 || pipes[pipes.length - 1].x < canvas.width - 200) {
+            if (pipes.length === 0 || pipes[pipes.length - 1].x < canvas.width - 300) {
                 const topHeight = Math.random() * (canvas.height - pipeGap);
                 pipes.push({ x: canvas.width, topHeight, bottomHeight: canvas.height - pipeGap - topHeight });
             }
