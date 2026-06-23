@@ -42,7 +42,25 @@
 
         function drawBird() {
             ctx.fillStyle = '#f9ca1b';
-            ctx.fillRect(birdX, birdY, birdWidth, birdHeight);
+            ctx.beginPath();
+            ctx.moveTo(birdX, birdY);
+            ctx.lineTo(birdX + birdWidth / 2, birdY - birdHeight);
+            ctx.lineTo(birdX + birdWidth, birdY);
+            ctx.closePath();
+            ctx.fill();
+
+            // Draw eyes and beak
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(birdX + 7, birdY - 4, 2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(birdX + 15, birdY - 3);
+            ctx.lineTo(birdX + 20, birdY - 8);
+            ctx.lineTo(birdX + 23, birdY - 4);
+            ctx.closePath();
+            ctx.fill();
         }
 
         function drawPipes() {
